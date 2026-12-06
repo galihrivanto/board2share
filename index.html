@@ -3,13 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>Board2Share</title>
     <link rel="stylesheet" href="./src/index.css" />
     <script type="module" src="/src/elements/board.element.ts"></script>
   </head>
   <body>
-    <div class="h-screen w-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">
+    <div
+      class="h-dvh w-full bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500"
+    >
       <app-board transport-url="wss://test.mosquitto.org:8081"></app-board>
     </div>
   </body>

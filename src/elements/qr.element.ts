@@ -1,79 +1,78 @@
+import { GradientType, QRCode } from "@galihrivanto/fancy-qr";
+import { html, type PropertyValues } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { createRef, type Ref, ref } from "lit/directives/ref.js";
 import { TailwindElement } from "./tailwind";
-import { QRCode, GradientType } from '@galihrivanto/fancy-qr';
-import { html } from "lit";
-import { Ref, ref, createRef } from 'lit/directives/ref.js';
 
 @customElement("qr-code")
 export class QRCodeElement extends TailwindElement {
-    @property({ type: String })
-    text: string = "";
+	@property({ type: String })
+	text = "";
 
-    private qr: QRCode | null = null;
-    container: Ref<HTMLElement> = createRef();
+	private qr: QRCode | null = null;
+	container: Ref<HTMLElement> = createRef();
 
-    private initQRCode() {
-        console.log('initQRCode', this.container.value);
-        if (!this.container.value) return;
-        
-        try {
-            this.qr = new QRCode(360);
-            this.qr.attachTo(this.container.value);
-            this.qr.setText(this.text);
+	private initQRCode() {
+		if (!this.container.value) return;
 
-            // Apply QR code styling
-            const gradientStyle = {
-                type: GradientType.Radial,
-                from: 'red',
-                to: 'blue'
-            };
+		try {
+			this.qr = new QRCode(360);
+			this.qr.attachTo(this.container.value);
+			this.qr.setText(this.text);
 
-            this.qr.setOuterFinder({
-                shape: 'OuterFinder.Drop',
-                fill: gradientStyle
-            });
+			// Apply QR code styling
+			const gradientStyle = {
+				type: GradientType.Radial,
+				from: "red",
+				to: "blue",
+			};
 
-            this.qr.setInnerFinder({
-                shape: 'InnerFinder.Drop',
-                fill: gradientStyle
-            });
+			this.qr.setOuterFinder({
+				shape: "OuterFinder.Drop",
+				fill: gradientStyle,
+			});
 
-            this.qr.setData({
-                shape: 'Data.Circle',
-                fill: gradientStyle
-            });
-        } catch (error) {
-            console.error('Failed to initialize QR code:', error);
-        }
-    }
+			this.qr.setInnerFinder({
+				shape: "InnerFinder.Drop",
+				fill: gradientStyle,
+			});
 
-    updated(changedProperties: Map<string, any>) {
-        super.updated(changedProperties);
-        
-        if (changedProperties.has('text') && this.qr) {
-            try {
-                this.qr.setText(this.text);
-            } catch (error) {
-                console.error('Failed to update QR code text:', error);
-            }
-        }
-    }
+			this.qr.setData({
+				shape: "Data.Circle",
+				fill: gradientStyle,
+			});
+		} catch (error) {
+			console.error("Failed to initialize QR code:", error);
+		}
+	}
 
-    render() {
-        return html`
-            <div 
-                ${ref(this.container)} 
-                class="w-full h-full flex items-center justify-center"
-            ></div>
-        `;
-    }
+	override updated(changedProperties: PropertyValues) {
+		super.updated(changedProperties);
 
-    firstUpdated() {
-        this.initQRCode();
-    }
+		if (changedProperties.has("text") && this.qr) {
+			try {
+				this.qr.setText(this.text);
+			} catch (error) {
+				console.error("Failed to update QR code text:", error);
+			}
+		}
+	}
 
-    disconnectedCallback() {
-        this.qr = null;
-        super.disconnectedCallback();
-    }
+	override render() {
+		return html`
+			<div
+				${ref(this.container)}
+				class="w-full h-full flex items-center justify-center [&_canvas]:max-w-full [&_canvas]:h-auto [&_svg]:max-w-full [&_svg]:h-auto"
+			></div>
+		`;
+	}
+
+	override firstUpdated() {
+		this.initQRCode();
+	}
+
+	override disconnectedCallback() {
+		this.qr = null;
+		super.disconnectedCallback();
+	}
 }

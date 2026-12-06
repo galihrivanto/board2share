@@ -1,146 +1,166 @@
-import { LitElement, unsafeCSS } from 'lit';
+import { LitElement, unsafeCSS } from "lit";
 
-import style from './tailwind.global.css?inline';
+import style from "./tailwind.global.css?inline";
 
 const tailwindElement = unsafeCSS(style);
 
 const BREAKPOINTS = {
-  sm: 640,
-  md: 768,
-  lg: 1024,
-  xl: 1280,
-  '2xl': 1536
+	sm: 640,
+	md: 768,
+	lg: 1024,
+	xl: 1280,
+	"2xl": 1536,
 };
 
-export function TailwindElementStyled(style?: unknown) {
-  return class extends LitElement {
-    static styles = [tailwindElement, unsafeCSS(style)];
+export function TailwindElementStyled(componentStyle?: unknown) {
+	return class extends LitElement {
+		static styles = componentStyle
+			? [tailwindElement, unsafeCSS(componentStyle)]
+			: [tailwindElement];
 
-    protected onWindowResized(): void {}
+		private readonly handleResize = () => this.updateLayout();
 
-    private get xsQuery(): MediaQueryList {
-      return window.matchMedia(`(max-width: ${BREAKPOINTS.sm}px)`);
-    }
+		protected onWindowResized(): void {}
 
-    protected get isXs(): boolean {
-      return this.xsQuery.matches;
-    }
+		private get xsQuery(): MediaQueryList {
+			return window.matchMedia(`(max-width: ${BREAKPOINTS.sm}px)`);
+		}
 
-    private get smQuery(): MediaQueryList {
-      return  window.matchMedia(
-        `(min-width: ${BREAKPOINTS.sm}px) and (max-width: ${BREAKPOINTS.md}px)`
-      )
-    }
+		protected get isXs(): boolean {
+			return this.xsQuery.matches;
+		}
 
-    protected get isSm(): boolean {
-      return this.smQuery.matches;
-    }
+		private get smQuery(): MediaQueryList {
+			return window.matchMedia(
+				`(min-width: ${BREAKPOINTS.sm}px) and (max-width: ${BREAKPOINTS.md}px)`,
+			);
+		}
 
-    private get smAndDownQuery(): MediaQueryList{
-      return window.matchMedia(`(max-width: ${BREAKPOINTS.md}px)`)
-    }
+		protected get isSm(): boolean {
+			return this.smQuery.matches;
+		}
 
-    protected get isSmAndDown(): boolean {
-      return this.smAndDownQuery.matches;
-    }
+		private get smAndDownQuery(): MediaQueryList {
+			return window.matchMedia(`(max-width: ${BREAKPOINTS.md}px)`);
+		}
 
-    protected get isSmAndUp(): boolean {
-      return !this.isXs;
-    }
+		protected get isSmAndDown(): boolean {
+			return this.smAndDownQuery.matches;
+		}
 
-    private get mdQuery(): MediaQueryList {
-      return  window.matchMedia(
-        `(min-width: ${BREAKPOINTS.md}px) and (max-width: ${BREAKPOINTS.lg}px)`
-      )
-    }
+		protected get isSmAndUp(): boolean {
+			return !this.isXs;
+		}
 
-    protected get isMd(): boolean {
-      return this.mdQuery.matches;
-    }
+		private get mdQuery(): MediaQueryList {
+			return window.matchMedia(
+				`(min-width: ${BREAKPOINTS.md}px) and (max-width: ${BREAKPOINTS.lg}px)`,
+			);
+		}
 
-    private get mdAndDownQuery(): MediaQueryList{
-      return window.matchMedia(`(max-width: ${BREAKPOINTS.lg}px)`)
-    }
+		protected get isMd(): boolean {
+			return this.mdQuery.matches;
+		}
 
-    protected get isMdAndDown(): boolean {
-      return this.mdAndDownQuery.matches;
-    }
+		private get mdAndDownQuery(): MediaQueryList {
+			return window.matchMedia(`(max-width: ${BREAKPOINTS.lg}px)`);
+		}
 
-    protected get isMdAndUp() {
-      return !this.isMdAndDown || this.isMd;
-    }
+		protected get isMdAndDown(): boolean {
+			return this.mdAndDownQuery.matches;
+		}
 
-    private get lgQuery(): MediaQueryList { 
-      return window.matchMedia(
-        `(min-width: ${BREAKPOINTS.lg}px) and (max-width: ${BREAKPOINTS.xl}px)`
-      )
-    }
+		protected get isMdAndUp(): boolean {
+			return !this.isMdAndDown || this.isMd;
+		}
 
-    protected get isLg(): boolean {
-      return this.lgQuery.matches;
-    }
+		private get lgQuery(): MediaQueryList {
+			return window.matchMedia(
+				`(min-width: ${BREAKPOINTS.lg}px) and (max-width: ${BREAKPOINTS.xl}px)`,
+			);
+		}
 
-    private get lgAndDownQuery(): MediaQueryList {
-      return window.matchMedia(`(max-width: ${BREAKPOINTS.xl}px)`)
-    }
+		protected get isLg(): boolean {
+			return this.lgQuery.matches;
+		}
 
-    protected get isLgAndDown(): boolean {
-      return this.lgAndDownQuery.matches;
-    }
+		private get lgAndDownQuery(): MediaQueryList {
+			return window.matchMedia(`(max-width: ${BREAKPOINTS.xl}px)`);
+		}
 
-    protected get isLgAndUp() {
-      return !this.isLgAndDown || this.isLg;
-    }
+		protected get isLgAndDown(): boolean {
+			return this.lgAndDownQuery.matches;
+		}
 
-    private get xlQuery(): MediaQueryList { 
-      return window.matchMedia(`(min-width: ${BREAKPOINTS.xl}px)`)
-    }
+		protected get isLgAndUp(): boolean {
+			return !this.isLgAndDown || this.isLg;
+		}
 
-    protected get isXl(): boolean {
-      return this.xlQuery.matches;
-    }
+		private get xlQuery(): MediaQueryList {
+			return window.matchMedia(`(min-width: ${BREAKPOINTS.xl}px)`);
+		}
 
-    protected get isMobile(): boolean {
-      return this.isSmAndDown;
-    }
+		protected get isXl(): boolean {
+			return this.xlQuery.matches;
+		}
 
-    protected get screen(): Screen {
-      return window.screen;
-    }
+		protected get isMobile(): boolean {
+			return this.isSmAndDown;
+		}
 
-    protected get isLandscape(): boolean {
-      return this.screen.orientation.type.includes('landscape');
-    }
+		protected get screen(): Screen {
+			return window.screen;
+		}
 
-    protected get isPortrait(): boolean {
-      return this.screen.orientation.type.includes('portrait');
-    }
+		protected get isLandscape(): boolean {
+			const orientationType = this.screen?.orientation?.type;
+			if (orientationType) {
+				return orientationType.includes("landscape");
+			}
+			return this.screenWidth >= this.screenHeight;
+		}
 
-    protected get screenRatio(): number {
-      return this.screenWidth / this.screenWidth;
-    }
+		protected get isPortrait(): boolean {
+			const orientationType = this.screen?.orientation?.type;
+			if (orientationType) {
+				return orientationType.includes("portrait");
+			}
+			return this.screenHeight > this.screenWidth;
+		}
 
-    protected screenWidth: number = window.innerWidth;
-    protected screenHeight: number = window.innerHeight;
+		protected get screenRatio(): number {
+			return this.screenHeight === 0 ? 1 : this.screenWidth / this.screenHeight;
+		}
 
-    connectedCallback() {
-      super.connectedCallback();
-      window.addEventListener('resize', () => this.updateLayout());
-      this.updateLayout();
-    }
+		protected screenWidth: number = window.innerWidth;
+		protected screenHeight: number = window.innerHeight;
 
-    disconnectedCallback() {
-      window.removeEventListener('resize', () => this.updateLayout());
-      super.disconnectedCallback();
-    }
-  
-    updateLayout() {
-      this.screenWidth = window.innerHeight;
-      this.screenHeight = window.innerWidth;
+		override connectedCallback() {
+			super.connectedCallback();
+			window.addEventListener("resize", this.handleResize);
+			window.screen?.orientation?.addEventListener?.(
+				"change",
+				this.handleResize,
+			);
+			this.updateLayout();
+		}
 
-      this.onWindowResized();
-    }
-  };
+		override disconnectedCallback() {
+			window.removeEventListener("resize", this.handleResize);
+			window.screen?.orientation?.removeEventListener?.(
+				"change",
+				this.handleResize,
+			);
+			super.disconnectedCallback();
+		}
+
+		updateLayout() {
+			this.screenWidth = window.innerWidth;
+			this.screenHeight = window.innerHeight;
+
+			this.onWindowResized();
+		}
+	};
 }
 
 export const TailwindElement = TailwindElementStyled();
