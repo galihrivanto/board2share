@@ -55,15 +55,9 @@ export class Board extends TailwindElement {
 	@state()
 	transport: ITransport<PaintEvent> | null = null;
 
-	@state()
-	stageRef: Ref<HTMLDivElement> = createRef();
-
-	@state()
-	canvasRef: Ref<HTMLCanvasElement> = createRef();
-
-	@state()
-	containerRef: Ref<HTMLDivElement> = createRef();
-
+	private stageRef: Ref<HTMLDivElement> = createRef();
+	private canvasRef: Ref<HTMLCanvasElement> = createRef();
+	private containerRef: Ref<HTMLDivElement> = createRef();
 	private qrDialogRef: Ref<HTMLDialogElement> = createRef();
 
 	@state()
@@ -100,7 +94,7 @@ export class Board extends TailwindElement {
 	isPanningMode = false;
 
 	@state()
-	isConnected = false;
+	isTransportConnected = false;
 
 	private isDragging = false;
 	private dragPointerId: number | null = null;
@@ -447,7 +441,7 @@ export class Board extends TailwindElement {
 				class="fixed left-[max(0.5rem,env(safe-area-inset-left))] sm:left-4 top-1/2 -translate-y-1/2 z-10"
 			>
 				<div
-					class="max-h-[calc(100dvh-11rem)] overflow-y-auto custom-scrollbar backdrop-blur-none lg:backdrop-blur-sm bg-white/85 p-1.5 sm:p-2 rounded-xl shadow-lg"
+					class="max-h-[calc(100dvh-12rem)] overflow-y-auto custom-scrollbar backdrop-blur-none lg:backdrop-blur-sm bg-white/85 p-1.5 sm:p-2 rounded-xl shadow-lg"
 				>
 					<app-toolbox orientation="vertical">
 						<toolbox-group orientation="vertical">
@@ -498,7 +492,7 @@ export class Board extends TailwindElement {
 			</div>
 
 			<div
-				class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 ${this.isConnected ? "hidden" : ""}"
+				class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 ${this.isTransportConnected ? "hidden" : ""}"
 			>
 				<div class="bg-white p-6 rounded-xl shadow-xl text-slate-900">
 					<span class="text-lg font-semibold">Connecting to board...</span>
@@ -627,10 +621,10 @@ export class Board extends TailwindElement {
 			this.width = Board.LOGICAL_WIDTH;
 			this.height = Board.LOGICAL_HEIGHT;
 		} else {
-			const maxWidthByViewport = Math.max(240, this.screenWidth - 80);
+			const maxWidthByViewport = Math.max(240, this.screenWidth - 120);
 			const maxWidthByHeight = Math.max(
-				240,
-				((this.screenHeight - 140) * 4) / 3,
+				220,
+				((this.screenHeight - 170) * 4) / 3,
 			);
 			this.width = Math.min(maxWidthByViewport, maxWidthByHeight);
 			this.height = (3 / 4) * this.width;
@@ -689,6 +683,7 @@ export class Board extends TailwindElement {
 
 	private initTransport() {
 		if (!this.transportURL) {
+			this.isTransportConnected = true;
 			return;
 		}
 
@@ -703,10 +698,10 @@ export class Board extends TailwindElement {
 			}
 		};
 		this.transport.OnConnected = () => {
-			this.isConnected = true;
+			this.isTransportConnected = true;
 		};
 		this.transport.OnDisconnected = () => {
-			this.isConnected = false;
+			this.isTransportConnected = false;
 		};
 	}
 
