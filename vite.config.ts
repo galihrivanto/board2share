@@ -1,19 +1,13 @@
-import { defineConfig } from 'vite';
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-    build: {
-      outDir: 'dist',
-      rollupOptions: {
-        input: {
-          main: 'index.html'
-        }
-      }
-    },
-    css: {
-      preprocessorOptions: {
-        scss: {
-          includePaths: ['node_modules', 'src']
-        }
-      }
-    }
+	plugins: [tailwindcss()],
+	build: {
+		outDir: "dist",
+	},
+	test: {
+		environment: "happy-dom",
+		include: ["src/**/*.test.ts"],
+	},
 });

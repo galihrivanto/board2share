@@ -1,1 +1,1 @@
-export { TailwindElementStyled, TailwindElement } from './tailwind.element';
+export { TailwindElement, TailwindElementStyled } from "./tailwind.element";

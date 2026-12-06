@@ -1,1 +1,1 @@
-export { Board } from './board.element';
+export { Board } from "./board.element";

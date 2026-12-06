@@ -1,3 +1,57 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+:host {
+	--target-size: 36px;
+}
+
+@media (pointer: coarse) {
+	:host {
+		--target-size: 44px;
+	}
+}
+
+.touch-target {
+	min-block-size: var(--target-size);
+	min-inline-size: var(--target-size);
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.board-surface {
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+
+dialog::backdrop {
+	background-color: rgb(0 0 0 / 50%);
+	backdrop-filter: blur(2px);
+}
+
+.custom-scrollbar {
+	--scrollbar-thumb: #6366f1;
+	--scrollbar-track: transparent;
+	scrollbar-width: thin;
+	scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+	.custom-scrollbar {
+		scrollbar-width: auto;
+	}
+
+	.custom-scrollbar::-webkit-scrollbar {
+		width: 6px;
+		height: 6px;
+	}
+
+	.custom-scrollbar::-webkit-scrollbar-track {
+		background: var(--scrollbar-track);
+		border-radius: 10px;
+	}
+
+	.custom-scrollbar::-webkit-scrollbar-thumb {
+		background: var(--scrollbar-thumb);
+		border-radius: 10px;
+	}
+}
